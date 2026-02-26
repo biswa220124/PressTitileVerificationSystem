@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+data/titles.db
+
+# FAISS & Embeddings
+data/embeddings.npy
+data/faiss.index
+data/index_meta.json
+
+# OS
+.DS_Store
+
+# Virtual env
+venv/
+.env
