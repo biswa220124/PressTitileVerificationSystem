@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVCS — Press Title Verification and Compliance System</title>
+    <meta name="description"
+        content="An AI-powered system for title uniqueness verification and semantic similarity detection for press registration.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated background orbs -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <header class="hero" id="hero">
+            <div class="hero-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                AI-Powered Press Title Verification
+            </div>
+            <h1 class="hero-title">
+                Press Title <span class="gradient-text">Verification</span>
+            </h1>
+            <p class="hero-subtitle">
+                An AI-powered system for title uniqueness verification and semantic similarity detection for press
+                registration.
+            </p>
+
+            <!-- Search Form with Tag Input -->
+            <form id="verify-form" class="search-form" autocomplete="off">
+                <div class="tag-input-wrapper">
+                    <svg class="input-icon tag-input-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <div class="tag-input-area" id="tag-input-area">
+                        <input type="text" id="title-input" class="tag-text-input"
+                            placeholder="Type title and press comma or Enter to add…" maxlength="200">
+                    </div>
+                    <button type="submit" id="verify-btn" class="btn-verify">
+                        <span class="btn-text">Verify All</span>
+                        <span class="btn-loader" hidden>
+                            <svg class="spinner" width="20" height="20" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none"
+                                    stroke-dasharray="31.4 31.4" stroke-linecap="round" />
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                <div class="input-hint">
+                    Type a title and press <kbd>,</kbd> or <kbd>Enter</kbd> to add. You can add multiple titles at once.
+                </div>
+            </form>
+        </header>
+
+        <!-- Multi-Results Section -->
+        <section id="multi-results" class="multi-results" hidden>
+            <div class="multi-results-header">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4" />
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                    Verification Results
+                </h2>
+                <div class="multi-results-summary" id="multi-results-summary"></div>
+            </div>
+            <div class="multi-progress-bar" id="multi-progress-bar" hidden>
+                <div class="multi-progress-fill" id="multi-progress-fill"></div>
+                <span class="multi-progress-text" id="multi-progress-text">Verifying…</span>
+            </div>
+            <div id="multi-results-container" class="multi-results-container"></div>
+        </section>
+    </main>
+
+    <!-- Title Manager Section -->
+    <section class="title-manager" id="title-manager">
+        <div class="manager-header">
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg>
+                Registered Titles
+            </h2>
+            <span class="manager-count" id="manager-count"></span>
+        </div>
+        <div class="manager-search">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="manager-search-input" placeholder="Search registered titles…" autocomplete="off">
+        </div>
+        <div class="manager-chips-wrapper">
+            <button class="manager-nav-btn" id="manager-prev-btn" type="button" title="Previous">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </button>
+            <div class="manager-chips" id="manager-list"></div>
+            <button class="manager-nav-btn" id="manager-next-btn" type="button" title="Next">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </button>
+        </div>
+        <div class="manager-page-info" id="manager-pagination"></div>
+    </section>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <footer class="footer">
+        <p>Developed by <strong>MLX</strong></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
